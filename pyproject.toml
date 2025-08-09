@@ -1,0 +1,56 @@
+[project]
+name = "ai-dev-partner-mcp"
+version = "1.0.0"
+description = "AI Dev Partner MCP Server - 智能开发伙伴，提供AI驱动的代码分析、重构建议、项目健康监控和智能模板生成"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+    {name = "AI Dev Partner Team", email = "contact@ai-dev-partner.com"}
+]
+keywords = ["mcp", "ai", "development", "code-analysis", "collaboration", "productivity", "templates"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: Quality Assurance",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "mcp>=1.11.0",
+    "requests>=2.31.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+ai-dev-partner = "ai_dev_partner.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.black]
+line-length = 100
+target-version = ['py39']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
